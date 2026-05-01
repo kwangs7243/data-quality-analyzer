@@ -1,0 +1,13 @@
+order_id,customer,category,amount,order_date,status
+1,Kim,food,12000,2026-04-01,paid
+2,Lee,cafe,4500,2026-04-01,paid
+3,Park,transport,,2026-04-02,paid
+4,,food,18000,2026-04-03,cancelled
+5,Choi,cafe,not_available,2026-04-04,paid
+6,Kim,food,12000,2026-04-01,paid
+7,Jung,,30000,invalid_date,paid
+8,Han,shopping,250000,2026-04-05,
+9,Oh,food,-5000,2026-04-06,refund
+10,Seo,cafe,9999999,2026-04-07,paid
+11,,transport,1500,,paid
+12,Yoon,food,0,2026-04-08,paid
