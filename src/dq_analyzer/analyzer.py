@@ -11,14 +11,11 @@ class DataQualityAnalyzer:
         total_rows = len(self.df)
 
         null_count = self.df.isna().sum()
-        if total_rows == 0:
-            null_ratio = 0
-        else:
-            null_ratio = null_count / total_rows
+        null_ratio = null_count / total_rows if total_rows > 0 else null_count * 0   
         result = pd.DataFrame(
             {
-                "결측값 수" : null_count,
-                "결측값 비중" : null_ratio
+                "null_count" : null_count,
+                "null_ratio" : null_ratio
             }
         )
         return result
@@ -30,15 +27,13 @@ class DataQualityAnalyzer:
         total_rows = len(self.df)
         dup_mask = self.df.duplicated(keep=False)
         dup_count = dup_mask.sum()
-        if total_rows == 0:
-            dup_ratio = 0
-        else:
-            dup_ratio =  dup_count / total_rows
+        dup_ratio = dup_count / total_rows if total_rows > 0 else 0.0
 
         result = pd.DataFrame(
             {
-                "중복 행 수" : [dup_count],
-                "중복행 비중" : [dup_ratio]
+                "total_rows" : [total_rows],
+                "dup_count"  : [dup_count],
+                "dup_ratio"  : [dup_ratio]
             }
         )
 
