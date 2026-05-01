@@ -1,5 +1,9 @@
+from src.dq_analyzer.loader import DataLoader as dl
 def main():
-    print("Hello from data-quality-analyzer!")
+    try:
+        dl.load_csv("asd")
+    except Exception as e:
+        print(e)
 
 
 if __name__ == "__main__":
